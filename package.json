@@ -9,7 +9,9 @@
     "dev": "node --watch server/index.js",
     "whatsapp": "node server/whatsapp-bot.js",
     "init-db": "node server/db.js",
-    "reset-db": "node server/reset-db.js"
+    "reset-db": "node server/reset-db.js",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
   },
   "engines": {
     "node": ">=18.0.0 <23.0.0"
@@ -23,6 +25,14 @@
     "web-push": "^3.6.7",
     "whatsapp-web.js": "^1.26.0"
   },
-  "keywords": ["parejas", "juego", "cartas", "notificaciones"],
-  "license": "MIT"
+  "keywords": [
+    "parejas",
+    "juego",
+    "cartas",
+    "notificaciones"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.105.0"
+  }
 }
