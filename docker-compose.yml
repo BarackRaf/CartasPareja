@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  cartas-pareja:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cartas-pareja
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./.wwebjs_auth:/app/.wwebjs_auth

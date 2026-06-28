@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#D4537E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cartas">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/styles.css">
+<title>💕 Cartas de Pareja</title>
+</head>
+<body>
+
+<!-- PANTALLA INICIO -->
+<div id="pantalla-inicio" class="pantalla activa">
+  <h1 class="titulo-app">💕 Cartas de Pareja</h1>
+  <p class="subtitulo">Sin turnos · Puntos No quiero · Meta en común</p>
+
+  <div class="tarjeta-intro">
+    <h3>🎴 El juego de pareja</h3>
+    <p>Jueguen cartas cuando quieran, acumulen puntos de “No quiero” y compitan por una meta en común que definen al crear la partida.</p>
+  </div>
+
+  <div class="tarjeta-intro">
+    <h3>📱 Dura días o semanas</h3>
+    <p>Te llega notificación solo cuando la carta requiere que se vean, para no molestar.</p>
+  </div>
+
+  <button class="btn btn-principal" onclick="irA('pantalla-nombre-crear')">✨ Crear nueva partida</button>
+  <button class="btn btn-secundario" onclick="irA('pantalla-nombre-unirse')">🔗 Unirme a una partida</button>
+  <button class="btn btn-terciario" onclick="irA('pantalla-reglas')">📖 Ver reglas</button>
+</div>
+
+<!-- PANTALLA REGLAS -->
+<div id="pantalla-reglas" class="pantalla">
+  <h1 class="titulo-small">📖 Cómo jugar</h1>
+
+  <div class="tarjeta-intro">
+    <h3>🎯 Objetivo</h3>
+    <p>Conectarse más como pareja con retos, gestos y planes. Además, ahora hay una meta en común con apuesta: quien gane se libra y quien pierda paga o cumple.</p>
+  </div>
+
+  <div class="tarjeta-intro">
+    <h3>🎴 Reparto</h3>
+    <p>Al iniciar, cada quien recibe cartas de bienvenida y después se desbloquean cartas nuevas cada día desde el baúl según la configuración de la partida.</p>
+  </div>
+
+  <div class="tarjeta-intro">
+    <h3>🎮 Sin turnos</h3>
+    <p>No hay orden. Juega cuando quieras, a la hora que quieras. Puedes jugar 3 en un día o 0 en una semana.</p>
+  </div>
+
+  <div class="tarjeta-intro">
+    <h3>🚫 Regla de oro: No quiero</h3>
+    <p>Si en vez de cumplir eliges “No quiero”, sumas <strong>33.5 puntos</strong>. Al llegar a <strong>100 puntos</strong>, te quitan <strong>1 carta del día siguiente</strong>.</p>
+  </div>
+
+  <div class="tarjeta-intro">
+    <h3>🏆 Meta en común</h3>
+    <p>Al crear la partida pueden poner una meta como “Ir al cine” y una apuesta como “Quien pierda paga”. Esa meta se ve siempre dentro del juego.</p>
+  </div>
+
+  <div class="tarjeta-intro">
+    <h3>🔔 Notificaciones</h3>
+    <p>Llegan por WhatsApp <strong>solo</strong> si la carta requiere verse (cita, abrazo, cena). Las cartas que se pueden cumplir por chat no molestan.</p>
+  </div>
+
+  <div class="tarjeta-intro">
+    <h3>🔄 Al acabarse</h3>
+    <p>Cuando ambos se queden sin cartas, se barajan las 80 de nuevo y se reparten. Ronda 2, 3, infinita...</p>
+  </div>
+
+  <button class="btn btn-principal" onclick="irA('pantalla-inicio')">← Volver</button>
+</div>
+
+<!-- PANTALLA CREAR -->
+<div id="pantalla-nombre-crear" class="pantalla">
+  <h1 class="titulo-small">✨ Crear partida</h1>
+
+  <input type="text" id="nombre-crear" class="input-nombre" placeholder="Tu nombre" maxlength="20">
+  <input type="tel" id="telefono-crear" class="input-nombre" placeholder="Tu WhatsApp (ej: 521234567890)" maxlength="20">
+  <p class="hint">Con código de país, sin + ni espacios.</p>
+
+  <div class="slider-box">
+    <label class="slider-label">🎁 Cartas nuevas cada día</label>
+    <div class="slider-valor-row">
+      <input type="range" min="2" max="5" value="3" id="cartas-por-dia-slider" class="slider">
+      <span class="slider-valor" id="cartas-por-dia-valor">3</span>
+    </div>
+    <p class="hint" id="cartas-duracion-hint">Dura ~27 días jugando a ritmo normal</p>
+  </div>
+
+  <input type="text" id="meta-comun-crear" class="input-nombre" placeholder="Meta en común (ej: Ir al cine juntos)" maxlength="60">
+  <input type="text" id="apuesta-meta-crear" class="input-nombre" placeholder="Apuesta (ej: Quien pierda paga las entradas)" maxlength="80">
+  <p class="hint">Se verá en la partida como premio/meta para ambos.</p>
+
+  <button class="btn btn-principal" onclick="crearSala()">🎲 Crear sala</button>
+  <button class="btn btn-terciario" onclick="irA('pantalla-inicio')">← Volver</button>
+</div>
+
+<!-- PANTALLA UNIRSE -->
+<div id="pantalla-nombre-unirse" class="pantalla">
+  <h1 class="titulo-small">🔗 Unirse a partida</h1>
+
+  <input type="text" id="nombre-unirse" class="input-nombre" placeholder="Tu nombre" maxlength="20">
+  <input type="tel" id="telefono-unirse" class="input-nombre" placeholder="Tu WhatsApp (opcional)" maxlength="20">
+  <input type="text" id="codigo-input" class="input-codigo" placeholder="CÓDIGO" maxlength="4">
+
+  <button class="btn btn-principal" onclick="unirseSala()">💕 Unirme</button>
+  <button class="btn btn-terciario" onclick="irA('pantalla-inicio')">← Volver</button>
+</div>
+
+<!-- PANTALLA ESPERANDO -->
+<div id="pantalla-esperando" class="pantalla">
+  <h1 class="titulo-small">⏳ Esperando a tu pareja</h1>
+
+  <div class="codigo-sala">
+    <div class="label">Comparte este código</div>
+    <div class="codigo" id="codigo-mostrar">----</div>
+  </div>
+
+  <button class="btn btn-compartir" onclick="compartirCodigo()">📤 Compartir por WhatsApp</button>
+
+  <div class="esperando">
+    <div class="icono">💘</div>
+    <p>Esperando a que se una tu pareja...</p>
+    <p class="conexion"><span class="estado-conexion"></span>Conectado</p>
+  </div>
+
+  <button class="btn btn-terciario" onclick="salirSala()">❌ Cancelar</button>
+</div>
+
+<!-- PANTALLA JUEGO -->
+<div id="pantalla-juego" class="pantalla">
+  <div class="header-juego">
+    <div class="jugador-info">
+      <span class="nombre" id="mi-nombre-header">Tú</span>
+      <span class="cuenta"><span id="mis-cartas-cuenta">0</span> cartas</span>
+    </div>
+    <div class="racha-badge" id="racha-badge">🔥 Día 1</div>
+    <div class="jugador-info text-right">
+      <span class="nombre" id="su-nombre-header">Pareja</span>
+      <span class="cuenta"><span id="sus-cartas-cuenta">0</span> cartas</span>
+    </div>
+  </div>
+
+  <div class="penalizacion-box">
+    <div class="penalizacion-label">🚫 No quiero</div>
+    <div class="penalizacion-texto" id="penalizacion-visible">100 pts = te quitan 1 carta del día siguiente</div>
+  </div>
+
+  <div class="meta-comun-box hidden" id="meta-comun-box">
+    <div class="meta-comun-label">🏆 Meta en común</div>
+    <div class="meta-comun-titulo" id="meta-comun-titulo">Ir al cine juntos</div>
+    <div class="meta-comun-apuesta" id="meta-comun-apuesta">Quien pierda lo paga.</div>
+  </div>
+
+  <!-- Hero "Lo de hoy" -->
+  <div class="hero-dia" id="hero-dia">
+    <div class="hero-label">🎁 Lo de hoy</div>
+    <div class="hero-num" id="hero-num">0 cartas nuevas</div>
+    <div class="hero-sub" id="hero-sub">desbloqueadas hoy</div>
+  </div>
+
+  <!-- Cartas pendientes -->
+  <div id="pendientes-box" class="pendientes-box" style="display: none;">
+    <h3>📬 Cartas para cumplir</h3>
+    <div id="pendientes-lista"></div>
+  </div>
+
+  <!-- Push prompt -->
+  <div id="push-prompt" class="push-prompt hidden">
+    <span>🔔 Activa notificaciones para cartas nuevas y retos</span>
+    <button class="btn btn-inline btn-secundario" onclick="activarPush()">Activar</button>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros-row">
+    <button class="filtro activo" data-cat="0" onclick="filtrarCartas(0, this)">Todas</button>
+    <button class="filtro" data-cat="nuevas" onclick="filtrarCartas('nuevas', this)">✨ Hoy</button>
+    <button class="filtro" data-cat="1" onclick="filtrarCartas(1, this)">🎯</button>
+    <button class="filtro" data-cat="2" onclick="filtrarCartas(2, this)">🤝</button>
+    <button class="filtro" data-cat="3" onclick="filtrarCartas(3, this)">🍽️</button>
+    <button class="filtro" data-cat="4" onclick="filtrarCartas(4, this)">🎲</button>
+    <button class="filtro" data-cat="5" onclick="filtrarCartas(5, this)">💕</button>
+    <button class="filtro" data-cat="7" onclick="filtrarCartas(7, this)">🃏</button>
+  </div>
+
+  <h3 class="seccion-titulo">🃏 Tus cartas</h3>
+  <div id="apartadas-box" class="apartadas-box hidden">
+    <div class="apartadas-header">
+      <div>
+        <div class="apartadas-titulo">📌 Cartas apartadas</div>
+        <div class="apartadas-hint">Guardadas para luego. No se juegan hasta que las regreses.</div>
+      </div>
+      <div class="apartadas-num" id="apartadas-num">0</div>
+    </div>
+    <div class="mis-cartas apartadas-lista" id="apartadas-lista"></div>
+  </div>
+  <div class="mis-cartas" id="mis-cartas"></div>
+
+  <!-- Baúl -->
+  <div class="baul-box" id="baul-box">
+    <div class="baul-header">
+      <div>
+        <div class="baul-titulo">🎒 Tu baúl</div>
+        <div class="baul-hint" id="baul-hint">3 cartas nuevas cada día</div>
+      </div>
+      <div class="baul-num" id="baul-num">0</div>
+    </div>
+  </div>
+
+  <!-- Countdown al próximo desbloqueo -->
+  <div class="countdown-box">
+    <div class="countdown-label">⏰ Próximas cartas en</div>
+    <div class="countdown-num" id="countdown-num">--:--</div>
+  </div>
+
+  <div class="acciones-finales">
+    <button class="btn btn-terciario" onclick="toggleHistorial()">📜 Historial</button>
+    <button class="btn btn-terciario" onclick="verStats()">📊 Stats</button>
+  </div>
+  <button class="btn btn-terciario" onclick="confirmarSalir()">🚪 Salir</button>
+</div>
+
+<!-- ANIMACIÓN: Carta volando (al lanzar) -->
+<div id="carta-volando" class="carta-volando hidden"></div>
+
+<!-- MODAL: Carta GRANDE recibida -->
+<div id="modal-carta-grande" class="modal-fullscreen hidden">
+  <div class="carta-grande-container">
+    <div class="carta-grande-remitente" id="carta-remitente">💌 Te mandaron una carta</div>
+
+    <div class="carta-grande" id="carta-grande-contenido">
+      <div class="carta-grande-header">
+        <span class="carta-grande-categoria" id="cg-categoria">CATEGORÍA</span>
+        <span class="carta-grande-numero" id="cg-numero">#00</span>
+      </div>
+      <div class="carta-grande-emoji" id="cg-emoji">🎴</div>
+      <h2 class="carta-grande-titulo" id="cg-titulo">Título</h2>
+      <p class="carta-grande-descripcion" id="cg-descripcion">Descripción</p>
+      <div class="carta-grande-efecto hidden" id="cg-efecto"></div>
+      <div class="carta-grande-timer hidden" id="cg-timer">
+        <div class="timer-label">⏱️ Tiempo</div>
+        <div class="timer-num" id="timer-display">00:30</div>
+      </div>
+      <div class="carta-grande-wa hidden" id="cg-wa">🤝 Requiere verse</div>
+    </div>
+
+    <div class="acciones-carta-grande" id="acciones-recibida">
+      <button class="btn-cumplir-grande" onclick="responderCartaRecibida('cumplir')">
+        ✅ Cumplida
+      </button>
+      <button class="btn-quejarse-grande" onclick="responderCartaRecibida('quejarse')">
+        🚫 No quiero
+      </button>
+    </div>
+    <button class="btn-despues" id="btn-despues" onclick="responderCartaRecibida('posponer')">⏰ Después</button>
+
+    <button class="btn-cerrar-simple hidden" id="btn-cerrar-simple" onclick="cerrarModalGrande()">✓ Entendido</button>
+  </div>
+</div>
+
+<!-- MODAL: Confirmar jugar carta -->
+<div id="modal-confirmar" class="modal">
+  <div class="modal-contenido">
+    <div class="emoji-confirmar">🚀</div>
+    <h2 class="modal-h2">¿Lanzar esta carta?</h2>
+    <p id="confirmar-texto" class="modal-hint"></p>
+    <div class="btn-row">
+      <button class="btn btn-principal btn-inline" onclick="confirmarJugarCarta()">🚀 Sí, lanzar</button>
+      <button class="btn btn-terciario btn-inline" onclick="cerrar('modal-confirmar')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Historial -->
+<div id="modal-historial" class="modal">
+  <div class="modal-contenido modal-alto">
+    <h2 class="modal-h2">📜 Historial</h2>
+    <div id="lista-historial" class="lista-historial"></div>
+    <button class="btn btn-principal" onclick="cerrar('modal-historial')">Cerrar</button>
+  </div>
+</div>
+
+<!-- MODAL: Alerta genérica -->
+<div id="modal-alerta" class="modal">
+  <div class="modal-contenido">
+    <h2 id="alerta-titulo" class="modal-h2">Aviso</h2>
+    <p id="alerta-mensaje" class="modal-hint"></p>
+    <button class="btn btn-principal" onclick="cerrar('modal-alerta')">OK</button>
+  </div>
+</div>
+
+<!-- MODAL: Stats -->
+<div id="modal-stats" class="modal">
+  <div class="modal-contenido modal-alto">
+    <h2 class="modal-h2">📊 Sus estadísticas</h2>
+    <div id="stats-contenido"></div>
+    <button class="btn btn-principal" onclick="cerrar('modal-stats')">Cerrar</button>
+  </div>
+</div>
+
+<!-- Toast (notificaciones pequeñas) -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
